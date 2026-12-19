@@ -3,10 +3,12 @@
 import { useForm } from 'react-hook-form';
 import { z } from 'zod';
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from 'next/navigation';
 
 import { FormInput } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
 import { usernameSchema, emailSchema } from '../../_schema';
+import { login } from '../../api';
 
 const loginSchema = z.object({
     user: z.string({ error: 'Username or email is required' }).min(3, { error: 'Username or email is not valid' }),
@@ -20,7 +22,7 @@ const loginSchema = z.object({
     }
 });
 
-type LoginFormData = z.infer<typeof loginSchema>;
+export type LoginFormData = z.infer<typeof loginSchema>;
 
 const LoginForm = () => {
     const form = useForm<LoginFormData>({
@@ -31,9 +33,16 @@ const LoginForm = () => {
         },
     })
 
-    const onSubmit = (data: LoginFormData) => {
-        console.log(data)
-    }
+    const router = useRouter();
+
+    const onSubmit = async (data: LoginFormData) => {
+        const { success } = await login(data);
+
+        if (success) {
+            form.reset();
+            router.push('/chat/new');
+        }
+    };
 
     return  <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4 w-full" noValidate>
                 <FormInput name="user" label="Username or Email" placeholder='Enter your username or email' control={form.control} id='user' required/>

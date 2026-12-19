@@ -13,6 +13,7 @@
     "@base-ui/react": "^1.9.0",
     "@hookform/resolvers": "^7.0.3",
     "@phosphor-icons/react": "^2.1.10",
+    "@t3-oss/env-nextjs": "^0.13.11",
     "ai": "^7.0.164",
     "axios": "^1.21.0",
     "class-variance-authority": "^0.7.1",

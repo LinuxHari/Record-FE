@@ -3,9 +3,11 @@
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { zodResolver } from "@hookform/resolvers/zod"
-import { passwordSchema, usernameSchema, emailSchema } from '../../_schema';
+import { useRouter } from 'next/navigation';
+import { passwordSchema, usernameSchema, emailSchema } from '@/app/auth/_schema';
 import { FormInput } from '@/components/ui/form';
 import { Button } from '@/components/ui/button';
+import { signup } from '@/app/auth/api';
 
 const signupSchema = z.object({
     username: usernameSchema,
@@ -17,7 +19,7 @@ const signupSchema = z.object({
     path: ["confirmPassword"],
   });
 
-type SignupFormData = z.infer<typeof signupSchema>
+export type SignupFormData = z.infer<typeof signupSchema>
 
 const SignupForm = () => {
     const form = useForm<SignupFormData>({
@@ -30,9 +32,16 @@ const SignupForm = () => {
         },
     })
 
-    const onSubmit = (data: SignupFormData) => {
-        console.log(data)
-    }
+    const router = useRouter();
+
+    const onSubmit = async (data: SignupFormData) => {
+        const { success } = await signup(data);
+
+        if (success) {
+            form.reset();
+            router.push('/auth/login');
+        }
+    };
 
     return (
         <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-4 w-full" noValidate>
