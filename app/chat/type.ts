@@ -1,7 +1,7 @@
 export enum Role {
-    User = "user",
-    Assistant = "assistant",
-    System = "system"
+  User = "user",
+  Assistant = "assistant",
+  System = "system",
 }
 
 export type ChatMessage = {
@@ -9,4 +9,4 @@ export type ChatMessage = {
   message: string;
   role: Role;
   timestamp: string;
-}
+};

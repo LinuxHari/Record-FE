@@ -8,9 +8,12 @@ const Signup = () => {
     <>
       <AuthFormHeader title="Signup" subtitle="Create a new account" />
       <SignupForm />
-      <p className="text-center mt-2 text-sm">
+      <p className="mt-6 text-center text-sm text-muted-foreground">
         Already have an account?{" "}
-        <Link className="link" href="/auth/login">
+        <Link
+          className="font-semibold text-primary underline-offset-4 hover:underline"
+          href="/auth/login"
+        >
           Login
         </Link>
       </p>

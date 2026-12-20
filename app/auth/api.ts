@@ -13,8 +13,8 @@ export const login = async (data: LoginFormData) => {
       description: response.data.message,
       type: "success",
     });
-    
-    return { success: true }
+
+    return { success: true };
   } catch (error: unknown) {
     if (isAxiosError(error)) {
       toast({
@@ -29,7 +29,7 @@ export const login = async (data: LoginFormData) => {
         type: "error",
       });
     }
-    return { success: false }
+    return { success: false };
   }
 };
 
@@ -42,7 +42,7 @@ export const signup = async (data: SignupFormData) => {
       type: "success",
     });
 
-    return { success: true }
+    return { success: true };
   } catch (error: unknown) {
     if (isAxiosError(error)) {
       toast({
@@ -57,6 +57,39 @@ export const signup = async (data: SignupFormData) => {
         type: "error",
       });
     }
-    return { success: false }
+    return { success: false };
   }
-}
+};
+
+export const logout = async () => {
+  try {
+    const response = await api.post(
+      "/auth/logout",
+      {},
+      { withCredentials: true },
+    );
+    toast({
+      title: "Logout Successful",
+      description: response.data.message,
+      type: "success",
+    });
+
+    return { success: true };
+  } catch (error: unknown) {
+    if (isAxiosError(error)) {
+      toast({
+        title: "Logout Failed",
+        description: error.response?.data.message || defaultApiErrorMessage,
+        type: "error",
+      });
+    } else {
+      toast({
+        title: "Logout Failed",
+        description: defaultApiErrorMessage,
+        type: "error",
+      });
+    }
+
+    return { success: false };
+  }
+};

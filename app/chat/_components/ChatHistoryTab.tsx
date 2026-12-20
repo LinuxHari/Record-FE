@@ -1,16 +1,34 @@
 import Link from "next/link";
 import { Circle } from "lucide-react";
+import { usePathname } from "next/navigation";
+import {
+  SidebarMenuButton,
+  SidebarMenuItem,
+  useSidebar,
+} from "@/components/ui/sidebar";
 
 const ChatHistoryTab = ({ id, title }: { id: string; title: string }) => {
+  const { isMobile, setOpenMobile } = useSidebar();
+  const pathname = usePathname();
+  const isActive = pathname === `/chat/${id}`;
+
   return (
-    <Link
-      key={id}
-      href={`/chat/${id}`}
-      className="text-white px-4 py-3 hover:bg-black/5 cursor-pointer text-sm flex items-center gap-x-4"
-    >
-      <Circle className="w-2 h-2" />
-      <span className="overflow-x-clip line-clamp-1">{title}</span>
-    </Link>
+    <SidebarMenuItem>
+      <SidebarMenuButton
+        isActive={isActive}
+        className="h-auto gap-4 px-4 py-3"
+        render={
+          <Link
+            href={`/chat/${id}`}
+            aria-current={isActive ? "page" : undefined}
+            onClick={() => isMobile && setOpenMobile(false)}
+          />
+        }
+      >
+        <Circle className="size-2" />
+        <span>{title}</span>
+      </SidebarMenuButton>
+    </SidebarMenuItem>
   );
 };
 
