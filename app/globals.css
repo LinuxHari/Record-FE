@@ -484,7 +484,7 @@
 }
 
 @utility button {
-  @apply inline-flex items-center justify-center cursor-pointer rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 px-4!;
+  @apply inline-flex items-center justify-center cursor-pointer rounded-lg text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 px-4! active:not-aria-[haspopup]:translate-y-0!;
   padding: 1.4rem;
   border-width: 1px;
   border-color: var(--border);

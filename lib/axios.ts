@@ -20,7 +20,8 @@ api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
 api.interceptors.response.use(
   (response: AxiosResponse) => response,
   (error: AxiosError) => {
-    if (error.response?.status !== 401) return Promise.reject(error);
+    const refreshEndpoint = "/auth/refresh"
+    if (error.response?.status !== 401 || !error.config || error.config.url?.includes(refreshEndpoint)) return Promise.reject(error);
 
     return api.post("/auth/refresh", {}, { withCredentials: true }).then(() => {
       const originalRequest = error.config;
