@@ -1,6 +1,7 @@
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { CircleUserRound, LogOut } from "lucide-react"
+import { useUserStore } from "../../provider";
 
 type SidebarUserSectionProps = {
     closeLogoutDialog: () => void;
@@ -8,6 +9,7 @@ type SidebarUserSectionProps = {
 }
 
 const SidebarUserSection = ({ isLoggingOut, closeLogoutDialog }: SidebarUserSectionProps) => {
+  const username = useUserStore(selector => selector.username)
   return (
     <Card className="gap-0 rounded-xl border-sidebar-border bg-sidebar py-0 text-sidebar-foreground shadow-none ring-0">
           <CardContent className="flex items-center gap-3 p-3">
@@ -18,7 +20,7 @@ const SidebarUserSection = ({ isLoggingOut, closeLogoutDialog }: SidebarUserSect
               <CircleUserRound className="size-5" />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-sm font-medium">User</span>
+              <span className="block truncate text-sm font-medium">{username}</span>
               <span className="block truncate text-xs text-muted-foreground">
                 Signed in
               </span>
